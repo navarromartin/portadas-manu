@@ -72,7 +72,7 @@
       <div class="banda"><div class="m">${MARCA.m}</div>
         <dl class="meta"><dt>Nº</dt><dd>${esc(p.numero)}</dd><dt>Fecha</dt><dd>${esc(fechaLarga(p.fecha))}</dd>
           <dt>Válido hasta</dt><dd>${esc(fechaLarga(sumarDias(p.fecha, p.validez)))}</dd></dl>
-        <h1>Presupuesto</h1>${p.asunto ? `<p class="asunto">${esc(p.asunto)}</p>` : ''}</div>
+        <p class="eyebrow">Manu Golf Fitness</p><h1>Presupuesto</h1>${p.asunto ? `<p class="asunto">${esc(p.asunto)}</p>` : ''}</div>
       <div class="partes"><div><h3>De</h3><p>${emisorTxt}</p></div><div><h3>Para</h3><p>${clienteTxt}</p></div></div>
       <table><thead><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Precio</th><th class="n">Importe</th></tr></thead><tbody>${filas}</tbody></table>
       <div class="totales">${tot}</div>

@@ -1,33 +1,54 @@
-/* Hoja de presupuesto (A4). */
-.presu { background: #fff; color: var(--verde); --anillo: var(--verde); }
-.presu .banda { position: absolute; left: 0; right: 0; top: 0; height: 74mm; background: var(--verde); color: var(--beige); }
-.presu .banda .m { position: absolute; left: 18mm; top: 16mm; width: 26mm; color: var(--claro); }
+/* Hoja de presupuesto (A4), con la aurora de la tarjeta de visita. */
+.presu { background: var(--papel, #F4EFE6); color: var(--verde); --anillo: transparent; }
+
+/* Cabecera: aurora de la tarjeta, clara arriba y oscura abajo */
+.presu .banda { position: absolute; left: 0; right: 0; top: 0; height: 86mm; overflow: hidden; color: var(--beige);
+  background: #040a06 url("marca/aurora.jpg") center 30% / cover no-repeat; }
+.presu .banda::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(4,10,6,0) 35%, rgba(4,10,6,.55) 78%, rgba(4,10,6,.85) 100%); }
+.presu .banda > * { z-index: 1; }
+.presu .banda .m { position: absolute; left: 18mm; top: 15mm; width: 24mm; color: var(--verde); }
 .presu .banda .m svg, .presu .pie .wm svg { display: block; width: 100%; height: auto; }
-.presu .banda h1 { position: absolute; left: 18mm; bottom: 15mm; margin: 0; font-size: 34pt; line-height: 1; letter-spacing: -0.02em; font-weight: 700; }
-.presu .banda .asunto { position: absolute; left: 18mm; bottom: 8mm; margin: 0; font-size: 10pt; color: #A9AE9F; }
-.presu .meta { position: absolute; right: 18mm; top: 17mm; display: grid; grid-template-columns: auto auto; gap: 1.6mm 6mm; font-size: 9pt; text-align: right; }
-.presu .meta dt { color: var(--claro); letter-spacing: .12em; text-transform: uppercase; font-size: 7.5pt; font-weight: 600; align-self: center; }
+.presu .banda .eyebrow { position: absolute; left: 18mm; bottom: 31mm; margin: 0; font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--claro); font-weight: 600; }
+.presu .banda h1 { position: absolute; left: 17mm; bottom: 15mm; margin: 0; font-size: 44pt; line-height: 1; letter-spacing: -0.03em; font-weight: 700; }
+.presu .banda .asunto { position: absolute; left: 18mm; bottom: 8mm; margin: 0; font-size: 10pt; color: #C9CFC2; }
+.presu .meta { position: absolute; right: 18mm; bottom: 9mm; display: grid; grid-template-columns: auto auto; gap: 1.6mm 5mm; font-size: 9pt; text-align: right; color: var(--beige); }
+.presu .meta dt { color: var(--claro); letter-spacing: .14em; text-transform: uppercase; font-size: 7pt; font-weight: 600; align-self: center; }
 .presu .meta dd { margin: 0; font-variant-numeric: tabular-nums; }
 
-.presu .partes { position: absolute; left: 18mm; right: 18mm; top: 84mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+/* De / Para */
+.presu .partes { position: absolute; left: 18mm; right: 18mm; top: 97mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.presu .partes > div { padding-left: 4mm; border-left: 0.6mm solid var(--claro); }
 .presu .partes h3, .presu .bloque h3 { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gris-2); margin: 0 0 2mm; font-weight: 600; }
 .presu .partes p { margin: 0; font-size: 9.5pt; line-height: 1.5; color: var(--gris); }
 .presu .partes p strong { color: var(--verde); font-size: 11pt; }
 
-.presu table { position: absolute; left: 18mm; width: 174mm; top: 116mm; border-collapse: collapse; font-size: 9.5pt; }
-.presu th { text-align: left; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--gris-2); font-weight: 600; padding: 0 0 2.5mm; border-bottom: 0.4mm solid var(--verde); }
-.presu td { padding: 3mm 0; border-bottom: 0.25mm solid var(--linea); vertical-align: top; color: var(--gris); }
+/* Conceptos */
+.presu table { position: absolute; left: 18mm; width: 174mm; top: 126mm; border-collapse: collapse; font-size: 9.5pt; }
+.presu th { text-align: left; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--beige); background: var(--verde); font-weight: 600; padding: 2.6mm 4mm; }
+.presu th:first-child { border-radius: 2mm 0 0 2mm; }
+.presu th:last-child { border-radius: 0 2mm 2mm 0; }
+.presu td { padding: 3.2mm 4mm; border-bottom: 0.25mm solid var(--linea); vertical-align: top; color: var(--gris); }
 .presu td.c { color: var(--verde); font-weight: 600; }
 .presu td.c small { display: block; font-weight: 400; color: var(--gris-2); font-size: 8.5pt; margin-top: 0.6mm; }
-.presu .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 4mm; }
+.presu .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.presu th.n { padding-left: 0; }
 
-.presu .totales { position: absolute; right: 18mm; width: 82mm; font-size: 9.5pt; }
-.presu .totales div { display: flex; justify-content: space-between; padding: 1.6mm 0; color: var(--gris); font-variant-numeric: tabular-nums; }
-.presu .totales .total { margin-top: 2mm; padding: 4mm 5mm; background: var(--verde); color: var(--beige); border-radius: 3mm; font-size: 14pt; font-weight: 700; }
-.presu .totales .total span:first-child { font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--claro); align-self: center; font-weight: 600; }
+/* Totales: el total lleva la aurora, como la tarjeta */
+.presu .totales { position: absolute; right: 18mm; width: 84mm; font-size: 9.5pt; }
+.presu .totales div { display: flex; justify-content: space-between; padding: 1.6mm 4mm; color: var(--gris); font-variant-numeric: tabular-nums; }
+.presu .totales .total { position: relative; overflow: hidden; margin-top: 3mm; padding: 7mm 5mm 4.5mm; border-radius: 3mm; color: var(--beige); font-size: 17pt; font-weight: 700; align-items: flex-end;
+  background: #040a06 url("marca/aurora.jpg") center 45% / 260% no-repeat; }
+.presu .totales .total::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,6,.05), rgba(4,10,6,.7)); }
+.presu .totales .total span { position: relative; z-index: 1; }
+.presu .totales .total span:first-child { font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--beige); font-weight: 600; padding-bottom: 1mm; }
 
-.presu .bloques { position: absolute; left: 18mm; right: 18mm; bottom: 34mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+/* Pago y condiciones */
+.presu .bloques { position: absolute; left: 18mm; right: 18mm; bottom: 38mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
 .presu .bloque p { margin: 0; font-size: 9pt; line-height: 1.5; color: var(--gris); white-space: pre-line; }
 
-.presu .pie { position: absolute; left: 18mm; right: 18mm; bottom: 12mm; padding-top: 5mm; border-top: 0.25mm solid var(--linea); display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: var(--gris-2); }
-.presu .pie .wm { width: 46mm; color: var(--verde); }
+/* Pie: banda verde oscura como el reverso de la tarjeta */
+.presu .pie { position: absolute; left: 0; right: 0; bottom: 0; height: 26mm; padding: 0 18mm; background: var(--verde); display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: var(--beige); }
+.presu .pie::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.2mm; background: linear-gradient(90deg, #0d3b25, var(--claro), #c9f3dc, var(--claro), #0d3b25); }
+.presu .pie .wm { width: 48mm; color: var(--claro); }
+.presu .pie span { color: #C9CFC2; }
