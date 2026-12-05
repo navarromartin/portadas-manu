@@ -33,8 +33,9 @@ const optionKeys = [
   'small', 'title', 'titleY', 'titleSize', 'smallSize', 'titleLeading', 'titleFont', 'titleWeight', 'titleColor', 'uppercase', 'cutout',
   'extra', 'extraY', 'extraSize', 'extraWeight', 'extraColor',
   'zoom', 'panX', 'panY', 'darken', 'glow', 'punch',
+  'mark', 'markPos', 'markSize', 'markColor',
 ];
-const numeric = new Set(['titleY', 'titleSize', 'smallSize', 'titleLeading', 'titleWeight', 'extraY', 'extraSize', 'extraWeight', 'zoom', 'panX', 'panY', 'darken', 'glow', 'punch']);
+const numeric = new Set(['titleY', 'titleSize', 'smallSize', 'titleLeading', 'titleWeight', 'extraY', 'extraSize', 'extraWeight', 'zoom', 'panX', 'panY', 'darken', 'glow', 'punch', 'markSize']);
 // Al cambiar de foto se conservan los textos y estilos, pero el encuadre es propio de cada foto.
 const perPhoto = ['zoom', 'panX', 'panY'];
 
@@ -218,8 +219,22 @@ function updateSwatches() {
 }
 
 // ---------- render ----------
+// Símbolo M coloreado: se prepara una vez por color y se reutiliza.
+const markCache = {};
+function markImage(color) {
+  if (markCache[color]) return markCache[color];
+  const img = new Image();
+  const svg = window.MARCA.m.replace(/currentColor/g, color).replace(/var\(--anillo, transparent\)/g, 'transparent')
+    .replace('<svg ', '<svg width="1400" height="648" ');
+  img.onload = () => render();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  markCache[color] = img;
+  return img;
+}
+
 function renderAt(item, width, height) {
-  const o = item ? item.options : lastOptions;
+  const base = item ? item.options : lastOptions;
+  const o = { ...base, markImg: window.MARCA ? markImage(base.markColor || '#6FBF84') : null };
   const cut = item && item.maskCanvas ? makeCutout(createCanvas, item.image, item.maskCanvas, width, height, o) : null;
   return compose(createCanvas, { image: item ? item.image : null, cutoutCanvas: cut, width, height, options: o });
 }

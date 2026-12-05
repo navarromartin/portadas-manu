@@ -1,0 +1,86 @@
+/* Estilos compartidos de las herramientas de documentos (entrenos y presupuestos). */
+@font-face { font-family: "Rethink Sans"; src: url("../fonts/rethink-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Rethink Sans"; src: url("../fonts/rethink-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Rethink Sans"; src: url("../fonts/rethink-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --verde: #142116;
+  --verde-2: #1d2f20;
+  --claro: #72BD81;
+  --beige: #E8E0D1;
+  --papel: #F4EFE6;
+  --gris: #2B2B2B;
+  --gris-2: #5E5A52;
+  --linea: #D8CFBF;
+  --ui-bg: #EDEAE3;
+  --ui-panel: #FFFFFF;
+  --ui-borde: #DAD5CB;
+  --ui-texto: #1E211E;
+  --ui-suave: #6B6A64;
+  --fuente: "Rethink Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--fuente); background: var(--ui-bg); color: var(--ui-texto); -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+/* ---------- Barra superior ---------- */
+.barra { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  background: var(--verde); color: var(--beige); }
+.barra .marca-m { width: 44px; color: var(--claro); --anillo: var(--verde); display: block; }
+.barra .marca-m svg { display: block; width: 100%; height: auto; }
+.barra nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.barra nav a { color: var(--beige); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; opacity: .75; }
+.barra nav a[aria-current="page"] { background: #2a402d; opacity: 1; }
+.barra .acciones { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn { border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px; cursor: pointer; background: var(--claro); color: var(--verde); }
+.btn.sec { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px currentColor; }
+.btn.peq { padding: 6px 10px; font-size: 13px; }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--claro); outline-offset: 2px; }
+
+/* ---------- Diseño: editor + vista previa ---------- */
+.app { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; min-height: calc(100vh - 64px); }
+.editor { background: var(--ui-panel); border-right: 1px solid var(--ui-borde); padding: 18px; overflow: auto; max-height: calc(100vh - 64px); position: sticky; top: 64px; }
+.vista { padding: 24px; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .editor { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--ui-borde); }
+  .vista { padding: 16px; }
+}
+
+.editor h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ui-suave); margin: 22px 0 10px; font-weight: 600; }
+.editor h2:first-child { margin-top: 0; }
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.campo label { font-size: 13px; color: var(--ui-suave); }
+.campo input, .campo textarea, .campo select { width: 100%; border: 1px solid var(--ui-borde); border-radius: 10px; padding: 9px 11px; background: #fff; font-size: 15px; }
+.campo textarea { min-height: 84px; resize: vertical; line-height: 1.4; }
+.fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.ayuda { font-size: 12px; color: var(--ui-suave); margin: -4px 0 10px; line-height: 1.4; }
+.aviso { font-size: 13px; background: #FFF4D6; color: #6B4E00; border-radius: 8px; padding: 8px 10px; margin: 6px 0 10px; }
+.botonera { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.tarjeta { border: 1px solid var(--ui-borde); border-radius: 14px; margin-bottom: 10px; background: #FBFAF7; }
+.tarjeta > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.tarjeta > summary::-webkit-details-marker { display: none; }
+.tarjeta > summary .num { min-width: 28px; height: 28px; border-radius: 8px; background: var(--verde); color: var(--beige); display: grid; place-items: center; font-size: 13px; }
+.tarjeta > summary .tit { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tarjeta .cuerpo { padding: 0 12px 12px; }
+
+/* ---------- Páginas A4 ---------- */
+.hoja-marco { width: calc(210mm * var(--escala, 1)); height: calc(297mm * var(--escala, 1)); flex: none; box-shadow: 0 10px 30px rgba(20,33,22,.18); }
+.hoja { width: 210mm; height: 297mm; transform: scale(var(--escala, 1)); transform-origin: top left; position: relative; overflow: hidden; font-family: var(--fuente); color: var(--verde); background: var(--papel); }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: none; }
+  .barra, .editor, .no-imprimir { display: none !important; }
+  .app { display: block; min-height: 0; }
+  .vista { display: block; padding: 0; overflow: visible; }
+  .hoja-marco { width: 210mm; height: 297mm; box-shadow: none; break-after: page; page-break-after: always; }
+  .hoja-marco:last-child { break-after: auto; page-break-after: auto; }
+  .hoja { transform: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

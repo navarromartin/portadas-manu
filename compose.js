@@ -28,7 +28,12 @@ const defaults = {
   darken: 0.15,
   glow: 0.02,          // resplandor del titular, fracción del ancho (como en Voltereta)
   glowOpacity: 0.8,
-  punch: 0.5,          // retoque de la foto: contraste, color, persona iluminada y viñeta (0–1)
+  punch: 0.5,
+  mark: true,           // símbolo M de la marca
+  markPos: 'bottom',    // bottom | top
+  markSize: 0.12,       // ancho del símbolo, fracción del ancho
+  markColor: '#6FBF84',
+  markImg: null,        // imagen del símbolo ya coloreada (la prepara la app)          // retoque de la foto: contraste, color, persona iluminada y viñeta (0–1)
   cutout: true,
 };
 
@@ -177,6 +182,20 @@ function drawExtra(ctx, width, height, o) {
   ctx.restore();
 }
 
+// Símbolo M centrado, arriba o abajo del todo (fuera del recorte 3:4 de la cuadrícula del perfil).
+function drawMark(ctx, width, height, o) {
+  const img = o.markImg;
+  if (!o.mark || !img || !img.width) return;
+  const w = width * o.markSize;
+  const h = w * img.height / img.width;
+  const cy = height * (o.markPos === 'top' ? 0.07 : 0.915);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.25)';
+  ctx.shadowBlur = w * 0.08;
+  ctx.drawImage(img, (width - w) / 2, cy - h / 2, w, h);
+  ctx.restore();
+}
+
 // image: canvas o imagen con la foto original. cutoutCanvas: persona encuadrada o null.
 function compose(createCanvas, { image, cutoutCanvas, width = WIDTH, height = HEIGHT, options }) {
   const o = { ...defaults, ...options };
@@ -225,6 +244,7 @@ function compose(createCanvas, { image, cutoutCanvas, width = WIDTH, height = HE
     ctx.drawImage(cutoutCanvas, 0, 0, width, height);
     ctx.restore();
   }
+  drawMark(ctx, width, height, o);
   drawExtra(ctx, width, height, o);
   return c;
 }

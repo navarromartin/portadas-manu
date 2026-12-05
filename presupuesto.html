@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presupuestos · Manu Golf Fitness</title>
+<link rel="stylesheet" href="marca/documentos.css?v=1">
+<link rel="stylesheet" href="presupuesto.css?v=1">
+</head>
+<body>
+<header class="barra">
+  <span class="marca-m" data-marca="m"></span>
+  <nav>
+    <a href="index.html">Portadas</a>
+    <a href="entrenos.html">Entrenos</a>
+    <a href="presupuesto.html" aria-current="page">Presupuestos</a>
+  </nav>
+  <div class="acciones">
+    <button class="btn" id="pdf">Descargar PDF</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="editor" aria-label="Datos del presupuesto">
+    <h2>Mis presupuestos</h2>
+    <div class="campo"><label for="lista">Presupuesto abierto</label><select id="lista"></select></div>
+    <div class="botonera">
+      <button class="btn peq sec" id="nuevo">Nuevo</button>
+      <button class="btn peq sec" id="duplicar">Duplicar</button>
+      <button class="btn peq sec" id="borrar">Borrar</button>
+    </div>
+    <p class="ayuda">Se guardan solos en este navegador. Al crear uno nuevo, el número sube solo.</p>
+
+    <h2>Presupuesto</h2>
+    <div class="fila">
+      <div class="campo"><label for="numero">Número</label><input id="numero"></div>
+      <div class="campo"><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+      <div class="campo"><label for="validez">Válido (días)</label><input id="validez" type="number" min="1"></div>
+    </div>
+    <div class="campo"><label for="asunto">Asunto</label><input id="asunto" placeholder="Plan de entrenamiento personalizado"></div>
+
+    <h2>Cliente</h2>
+    <div class="campo"><label for="cNombre">Nombre o empresa</label><input id="cNombre"></div>
+    <div class="fila">
+      <div class="campo"><label for="cNif">NIF (opcional)</label><input id="cNif"></div>
+      <div class="campo"><label for="cContacto">Email o teléfono</label><input id="cContacto"></div>
+    </div>
+    <div class="campo"><label for="cDireccion">Dirección (opcional)</label><input id="cDireccion"></div>
+
+    <h2>Conceptos</h2>
+    <div id="lineas"></div>
+    <button class="btn" id="anadir">Añadir concepto</button>
+    <div class="aviso" id="avisoLargo" hidden>Hay demasiados conceptos para una página: quita alguno o junta conceptos.</div>
+
+    <h2>Impuestos</h2>
+    <div class="fila">
+      <div class="campo"><label for="iva">IVA (%)</label><input id="iva" type="number" min="0" step="0.5"></div>
+      <div class="campo"><label for="irpf">Retención IRPF (%)</label><input id="irpf" type="number" min="0" step="0.5"></div>
+      <div class="campo"><label for="descuento">Descuento (%)</label><input id="descuento" type="number" min="0" step="0.5"></div>
+    </div>
+    <p class="ayuda">Revisa el IVA y la retención con tu gestor: dependen de tu alta y del tipo de cliente.</p>
+
+    <h2>Condiciones</h2>
+    <div class="campo"><label for="pago">Forma de pago</label><textarea id="pago"></textarea></div>
+    <div class="campo"><label for="condiciones">Notas y condiciones</label><textarea id="condiciones"></textarea></div>
+
+    <h2>Tus datos</h2>
+    <div class="campo"><label for="eNombre">Nombre</label><input id="eNombre"></div>
+    <div class="fila">
+      <div class="campo"><label for="eNif">NIF</label><input id="eNif" placeholder="00000000X"></div>
+      <div class="campo"><label for="eTelefono">Teléfono</label><input id="eTelefono"></div>
+    </div>
+    <div class="campo"><label for="eEmail">Email</label><input id="eEmail" type="email"></div>
+    <div class="campo"><label for="eInstagram">Instagram</label><input id="eInstagram"></div>
+    <div class="campo"><label for="eDireccion">Dirección (opcional)</label><input id="eDireccion"></div>
+  </section>
+
+  <section class="vista" id="vista" aria-label="Vista previa del PDF"></section>
+</main>
+
+<template id="tpl-linea">
+  <div class="tarjeta linea">
+    <div class="cuerpo" style="padding-top:12px">
+      <div class="campo"><label>Concepto</label><input data-k="concepto" placeholder="Plan mensual de entrenamiento"></div>
+      <div class="campo"><label>Detalle (opcional)</label><input data-k="detalle" placeholder="8 sesiones + seguimiento por WhatsApp"></div>
+      <div class="fila">
+        <div class="campo"><label>Cantidad</label><input data-k="cantidad" type="number" min="0" step="1"></div>
+        <div class="campo"><label>Precio (€)</label><input data-k="precio" type="number" min="0" step="0.01"></div>
+      </div>
+      <div class="botonera">
+        <button class="btn peq sec" data-a="subir">Subir</button>
+        <button class="btn peq sec" data-a="bajar">Bajar</button>
+        <button class="btn peq sec" data-a="quitar">Quitar</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="marca/marca.js?v=1"></script>
+<script src="presupuesto.js?v=1"></script>
+</body>
+</html>

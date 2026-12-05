@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrenos · Manu Golf Fitness</title>
+<link rel="stylesheet" href="marca/documentos.css?v=1">
+<link rel="stylesheet" href="entrenos.css?v=1">
+</head>
+<body>
+<header class="barra">
+  <span class="marca-m" data-marca="m"></span>
+  <nav>
+    <a href="index.html">Portadas</a>
+    <a href="entrenos.html" aria-current="page">Entrenos</a>
+    <a href="presupuesto.html">Presupuestos</a>
+  </nav>
+  <div class="acciones">
+    <button class="btn" id="pdf">Descargar PDF</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="editor" aria-label="Datos del plan">
+    <h2>Mis planes</h2>
+    <div class="campo">
+      <label for="lista">Plan abierto</label>
+      <select id="lista"></select>
+    </div>
+    <div class="botonera">
+      <button class="btn peq sec" id="nuevo">Nuevo</button>
+      <button class="btn peq sec" id="duplicar">Duplicar</button>
+      <button class="btn peq sec" id="borrarPlan">Borrar</button>
+      <button class="btn peq sec" id="exportar">Guardar archivo</button>
+      <button class="btn peq sec" id="importar">Abrir archivo</button>
+      <input type="file" id="archivo" accept=".json,application/json" hidden>
+    </div>
+    <p class="ayuda">Los planes se guardan solos en este navegador. Con «Guardar archivo» te llevas una copia para abrirla en otro ordenador o reutilizarla con otro cliente.</p>
+
+    <h2>Portada</h2>
+    <div class="campo"><label for="titulo">Título del plan</label><input id="titulo" placeholder="Fuerza y rotación"></div>
+    <div class="campo"><label for="cliente">Cliente</label><input id="cliente" placeholder="Nombre del cliente"></div>
+    <div class="campo"><label for="periodo">Fecha o periodo</label><input id="periodo" placeholder="Semanas 1–4 · Diciembre 2026"></div>
+    <div class="campo"><label for="objetivo">Objetivo</label><textarea id="objetivo" placeholder="Qué vamos a trabajar y por qué"></textarea></div>
+    <div class="campo"><label for="notas">Indicaciones generales</label><textarea id="notas" placeholder="Calentamiento, frecuencia, cómo apuntar las cargas…"></textarea></div>
+
+    <h2>Ejercicios <span id="cuenta"></span></h2>
+    <p class="ayuda">Cada ejercicio ocupa una hoja. En las instrucciones, empieza una línea con «-» para hacer una lista.</p>
+    <div id="ejercicios"></div>
+    <button class="btn" id="anadir">Añadir ejercicio</button>
+
+    <h2>Datos de contacto</h2>
+    <div class="campo"><label for="telefono">Teléfono</label><input id="telefono"></div>
+    <div class="campo"><label for="email">Email</label><input id="email" type="email"></div>
+    <div class="campo"><label for="instagram">Instagram</label><input id="instagram"></div>
+  </section>
+
+  <section class="vista" id="vista" aria-label="Vista previa del PDF"></section>
+</main>
+
+<template id="tpl-ejercicio">
+  <details class="tarjeta">
+    <summary><span class="num"></span><span class="tit"></span></summary>
+    <div class="cuerpo">
+      <div class="campo"><label>Día o bloque</label><input data-k="bloque" placeholder="Día 1 · Bloque A"></div>
+      <div class="campo"><label>Ejercicio</label><input data-k="nombre" placeholder="Rotación con balón medicinal"></div>
+      <div class="fila">
+        <div class="campo"><label>Series</label><input data-k="series" placeholder="3"></div>
+        <div class="campo"><label>Repeticiones</label><input data-k="reps" placeholder="10 por lado"></div>
+        <div class="campo"><label>Descanso</label><input data-k="descanso" placeholder="60 s"></div>
+        <div class="campo"><label>Carga</label><input data-k="carga" placeholder="4 kg"></div>
+      </div>
+      <div class="campo"><label>Instrucciones</label><textarea data-k="texto" rows="6" placeholder="Cómo hacerlo, en qué fijarse, errores típicos…"></textarea></div>
+      <div class="campo"><label>Enlace del vídeo</label><input data-k="video" type="url" placeholder="https://…"></div>
+      <div class="aviso" data-aviso hidden>El texto no cabe en la hoja: acórtalo un poco.</div>
+      <div class="botonera">
+        <button class="btn peq sec" data-a="subir">Subir</button>
+        <button class="btn peq sec" data-a="bajar">Bajar</button>
+        <button class="btn peq sec" data-a="copiar">Duplicar</button>
+        <button class="btn peq sec" data-a="quitar">Quitar</button>
+      </div>
+    </div>
+  </details>
+</template>
+
+<script src="vendor/qrcode.js"></script>
+<script src="marca/marca.js?v=1"></script>
+<script src="entrenos.js?v=1"></script>
+</body>
+</html>
