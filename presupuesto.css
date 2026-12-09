@@ -3,7 +3,7 @@
 
 /* Cabecera: aurora de la tarjeta, clara arriba y oscura abajo */
 .presu .banda { position: absolute; left: 0; right: 0; top: 0; height: 86mm; overflow: hidden; color: var(--beige);
-  background: #040a06 url("marca/aurora.jpg") center 30% / cover no-repeat; }
+  background: #040a06 url("marca/aurora.png") center 30% / cover no-repeat; }
 .presu .banda::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(4,10,6,0) 35%, rgba(4,10,6,.55) 78%, rgba(4,10,6,.85) 100%); }
 .presu .banda > * { z-index: 1; }
@@ -38,7 +38,7 @@
 .presu .totales { position: absolute; right: 18mm; width: 84mm; font-size: 9.5pt; }
 .presu .totales div { display: flex; justify-content: space-between; padding: 1.6mm 4mm; color: var(--gris); font-variant-numeric: tabular-nums; }
 .presu .totales .total { position: relative; overflow: hidden; margin-top: 3mm; padding: 7mm 5mm 4.5mm; border-radius: 3mm; color: var(--beige); font-size: 17pt; font-weight: 700; align-items: flex-end;
-  background: #040a06 url("marca/aurora.jpg") center 45% / 260% no-repeat; }
+  background: #040a06 url("marca/aurora.png") center 45% / 260% no-repeat; }
 .presu .totales .total::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,10,6,.05), rgba(4,10,6,.7)); }
 .presu .totales .total span { position: relative; z-index: 1; }
 .presu .totales .total span:first-child { font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--beige); font-weight: 600; padding-bottom: 1mm; }
