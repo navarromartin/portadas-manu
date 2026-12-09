@@ -1,8 +1,8 @@
 /* Hoja de presupuesto (A4), versión clara y plana (sin degradados ni transparencias). */
-.presu { background: var(--papel, #F4EFE6); color: var(--verde); --anillo: var(--papel, #F4EFE6); }
+.presu { background: var(--papel, #F4EFE6); color: var(--verde); --anillo: var(--papel, #F4EFE6); --bola: var(--claro); }
 
 /* Cabecera */
-.presu .banda { position: absolute; left: 18mm; right: 18mm; top: 0; height: 80mm; border-bottom: 0.4mm solid var(--verde); color: var(--verde); }
+.presu .banda { position: absolute; left: 18mm; right: 18mm; top: 0; height: 80mm; border-bottom: 0.8mm solid var(--claro); color: var(--verde); }
 .presu .banda .m { position: absolute; left: 0; top: 16mm; width: 22mm; color: var(--verde); }
 .presu .banda .m svg, .presu .pie .wm svg { display: block; width: 100%; height: auto; }
 .presu .banda .eyebrow { position: absolute; left: 0; top: 44mm; margin: 0; font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gris-2); font-weight: 600; }
@@ -29,7 +29,7 @@
 /* Totales */
 .presu .totales { position: absolute; right: 18mm; width: 82mm; font-size: 9.5pt; }
 .presu .totales div { display: flex; justify-content: space-between; padding: 1.6mm 0; color: var(--gris); font-variant-numeric: tabular-nums; }
-.presu .totales .total { margin-top: 2mm; padding-top: 3mm; border-top: 0.4mm solid var(--verde); color: var(--verde); font-size: 15pt; font-weight: 700; align-items: baseline; }
+.presu .totales .total { margin-top: 2mm; padding-top: 3mm; border-top: 0.8mm solid var(--claro); color: var(--verde); font-size: 15pt; font-weight: 700; align-items: baseline; }
 .presu .totales .total span:first-child { font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
 
 /* Pago y condiciones */
