@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entrenos · Manu Golf Fitness</title>
 <link rel="stylesheet" href="marca/documentos.css?v=1">
-<link rel="stylesheet" href="entrenos.css?v=1">
+<link rel="stylesheet" href="entrenos.css?v=2">
 </head>
 <body>
 <header class="barra">
@@ -37,17 +37,39 @@
     </div>
     <p class="ayuda">Los planes se guardan solos en este navegador. Con «Guardar archivo» te llevas una copia para abrirla en otro ordenador o reutilizarla con otro cliente.</p>
 
-    <h2>Portada</h2>
+    <h2>Formato</h2>
+    <div class="campo"><label for="tipo">Cómo se reparte el plan</label>
+      <select id="tipo">
+        <option value="semanal">Por días: calentamiento y una tabla por día</option>
+        <option value="fichas">Fichas: un ejercicio por hoja, con vídeo grande</option>
+      </select></div>
+    <label class="check"><input type="checkbox" id="conPortada"> Incluir portada</label>
+
+    <h2>Portada y datos</h2>
     <div class="campo"><label for="titulo">Título del plan</label><input id="titulo" placeholder="Fuerza y rotación"></div>
     <div class="campo"><label for="cliente">Cliente</label><input id="cliente" placeholder="Nombre del cliente"></div>
     <div class="campo"><label for="periodo">Fecha o periodo</label><input id="periodo" placeholder="Semanas 1–4 · Diciembre 2026"></div>
     <div class="campo"><label for="objetivo">Objetivo</label><textarea id="objetivo" placeholder="Qué vamos a trabajar y por qué"></textarea></div>
     <div class="campo"><label for="notas">Indicaciones generales</label><textarea id="notas" placeholder="Calentamiento, frecuencia, cómo apuntar las cargas…"></textarea></div>
 
+    <div id="sec-semanal">
+      <h2>Calentamiento</h2>
+      <div class="campo"><label for="calentamiento">Calentamiento y movilidad (sale una vez, antes de los días)</label><textarea id="calentamiento" rows="9" placeholder="Haz el mismo calentamiento todos los días:&#10;1. Foam roller&#10;2. Movilidad"></textarea></div>
+      <p class="ayuda">Empieza una línea con «1.» para una lista numerada o con «-» para viñetas.</p>
+
+      <h2>Días <span id="cuentaDias"></span></h2>
+      <p class="ayuda">Cada día sale como una tabla con «Ejercicio» y «Series y repes». El vídeo es opcional: si pones el enlace, sale un botón «Ver vídeo». Las tablas largas pasan solas a la hoja siguiente.</p>
+      <label class="check"><input type="checkbox" id="diaPorHoja"> Empezar cada día en una hoja nueva</label>
+      <div id="dias"></div>
+      <button class="btn" id="anadirDia">Añadir día</button>
+    </div>
+
+    <div id="sec-fichas">
     <h2>Ejercicios <span id="cuenta"></span></h2>
     <p class="ayuda">Cada ejercicio ocupa una hoja. En las instrucciones, empieza una línea con «-» para hacer una lista.</p>
     <div id="ejercicios"></div>
     <button class="btn" id="anadir">Añadir ejercicio</button>
+    </div>
 
     <h2>Datos de contacto</h2>
     <div class="campo"><label for="telefono">Teléfono</label><input id="telefono"></div>
@@ -85,6 +107,6 @@
 
 <script src="vendor/qrcode.js"></script>
 <script src="marca/marca.js?v=3"></script>
-<script src="entrenos.js?v=1"></script>
+<script src="entrenos.js?v=2"></script>
 </body>
 </html>
