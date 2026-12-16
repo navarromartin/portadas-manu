@@ -36,5 +36,5 @@ Al cambiar `style.css`, `compose.js` o `app.js`, sube el número `?v=` en `index
 
 Dos formatos, a elegir en «Formato»:
 
-- **Por días:** calentamiento común y una tabla por día. Cada día lleva su vídeo (QR + botón «Ver vídeo» junto al título) y cada ejercicio puede llevar el suyo. Las tablas largas pasan solas a la hoja siguiente y repiten la cabecera. «Pegar tabla» añade ejercicios copiados de Word, Pages o Excel.
+- **Por días:** calentamiento común y una tabla por día. Cada ejercicio puede llevar su vídeo, con un botón «Ver vídeo» en su fila. Las tablas largas pasan solas a la hoja siguiente y repiten la cabecera. «Pegar tabla» añade ejercicios copiados de Word, Pages o Excel.
 - **Fichas:** un ejercicio por hoja, con texto y vídeo grande con QR.

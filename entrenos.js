@@ -12,7 +12,7 @@
   const CONTACTO_INICIAL = { telefono: '658 146 167', email: 'manugolffitness@gmail.com', instagram: '@manugolffitness' };
   const ejercicioVacio = () => ({ bloque: '', nombre: '', series: '', reps: '', descanso: '', carga: '', texto: '', video: '' });
   const filaVacia = () => ({ nombre: '', pauta: '', video: '' });
-  const diaVacio = (n) => ({ nombre: n ? `Día ${n}` : '', nota: '', video: '', ejercicios: [filaVacia()] });
+  const diaVacio = (n) => ({ nombre: n ? `Día ${n}` : '', nota: '', ejercicios: [filaVacia()] });
   const nuevoId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const planVacio = () => ({
     id: nuevoId(), tipo: 'semanal', portada: true, diaPorHoja: false,
@@ -34,13 +34,13 @@
     ],
   });
   // Plan por días con la estructura que usa Manu (calentamiento común + tabla por día).
-  const f = (nombre, pauta, video = '') => ({ nombre, pauta, video });
+  const f = (nombre, pauta, video = 'https://www.instagram.com/manugolffitness/') => ({ nombre, pauta, video });
   const ejemploSemanal = () => ({
     ...planVacio(), tipo: 'semanal',
     titulo: 'Plan de noviembre', cliente: 'Cliente de ejemplo', periodo: 'Noviembre 2026',
     calentamiento: 'Haz el mismo calentamiento todos los días:\n1. Foam roller: le doy muchísima importancia.\n2. Movilidad: cada semana cambiamos los 4 ejercicios, aunque alguno se mantiene.\n\nMovilidad de esta semana: cada ejercicio 30–40 segundos, una sola vez.\n1. Cat-camel\n2. 90-90: nivel 2 (sin manos apoyadas) y nivel 3 (subiendo culo)\n3. Estiramiento de glúteo\n4. Movilidad torácica en cuadrupedia (mano en la cabeza y saludamos)',
     dias: [
-      { nombre: 'Día 1', nota: '', video: 'https://www.instagram.com/manugolffitness/', ejercicios: [
+      { nombre: 'Día 1', nota: '', ejercicios: [
         f('Hip thrust', '15 repes y 3 series'),
         f('Press hombro con mancuernas en banco casi inclinado del todo', '10 repes y 3 series'),
         f('Zancada atrás estática (notar culo)', '8 repes por pierna y 3 series'),
@@ -51,7 +51,7 @@
         f('Plancha de codos levantando pies alternos (activa bien abdomen y glúteo)', '35″ y 2 series'),
         f('Boca arriba con balón medicinal en las manos: a la vez que bajamos el balón, bajamos pies alternos. Sin hueco en la zona lumbar', '35″ y 2 series'),
       ] },
-      { nombre: 'Día 2', nota: 'Foam roller y movilidad', video: 'https://www.instagram.com/manugolffitness/', ejercicios: [
+      { nombre: 'Día 2', nota: 'Foam roller y movilidad', ejercicios: [
         f('Sentadilla con barra', '5–8 repes, 4 series. La primera con poco peso'),
         f('Dominadas', 'Máximas que puedas en cada serie · 3 series'),
         f('Máquina de extensión de cuádriceps', '10–12 repes y 3 series'),
@@ -62,7 +62,7 @@
         f('Swing de kettlebell', '15 repes y 3 series'),
         f('Plancha de manos levantando pie y brazo contrario', '30″ y 2 series'),
       ] },
-      { nombre: 'Día 3', nota: 'Foam roller y movilidad', video: 'https://www.instagram.com/manugolffitness/', ejercicios: [
+      { nombre: 'Día 3', nota: 'Foam roller y movilidad', ejercicios: [
         f('Búlgara', '8 repes por lado y 3 series'),
         f('Press unilateral landmine', '8 repes por lado y 3 series'),
         f('Zancada atrás landmine + press bilateral', '14 repes alternas y 3 series'),
@@ -73,7 +73,7 @@
         f('Lanzamiento de balón medicinal contra el suelo: impulso como un saque de banda, lanzamos explosivos a la vez que damos un pequeño salto', '12 lanzamientos · 2 series. Al coger el balón, espalda recta y baja el culo como en una sentadilla'),
         f('Core corredor: subo el pecho a la rodilla que se queda y la otra la estiramos', 'Máximo tiempo que aguantes · 3 series'),
       ] },
-      { nombre: 'Día 4', nota: 'Foam roller y movilidad', video: 'https://www.instagram.com/manugolffitness/', ejercicios: [
+      { nombre: 'Día 4', nota: 'Foam roller y movilidad', ejercicios: [
         f('Peso muerto con barra hexagonal', '5–8 repes aumentando de peso · 4 series'),
         f('Jalón al pecho con agarre neutro', '12 repes y 4 series'),
         f('Press hombro con barra', '5–8 repes y 3 series'),
@@ -221,17 +221,12 @@
       const filas = filasUsadas(d);
       const nombre = d.nombre || `Día ${di + 1}`;
       if (!filas.length && !(d.nombre || '').trim() && !(d.nota || '').trim()) return;
-      const url = (d.video || '').trim();
-      const video = urlValida(url) ? `<a class="video-dia" href="${esc(url)}" target="_blank" rel="noopener">
-          <div class="qr">${qrSvg(url)}</div>
-          <div class="txt"><p class="eyebrow">Vídeo del ${esc(nombre.toLowerCase().startsWith('día') ? nombre.toLowerCase() : 'día')}</p><p class="accion">Escanea el código o pulsa aquí para ver el entreno</p><p class="url">${esc(urlCorta(url))}</p></div>
-          <span class="ir">Ver vídeo ▸</span></a>` : '';
-      piezas.push({ tipo: 'dia', nuevaHoja: p.diaPorHoja, html: `<div class="dia-cab"><div class="dia-tit"><h2>${esc(nombre)}</h2>${d.nota ? `<p>${esc(d.nota)}</p>` : ''}</div>${video}</div>`, junto: filas.length ? 1 + Math.min(3, filas.length) : 0 });
+      piezas.push({ tipo: 'dia', nuevaHoja: p.diaPorHoja, html: `<div class="dia-cab"><div class="dia-tit"><h2>${esc(nombre)}</h2>${d.nota ? `<p>${esc(d.nota)}</p>` : ''}</div></div>`, junto: filas.length ? 1 + Math.min(3, filas.length) : 0 });
       if (!filas.length) return;
       const cont = cabTabla(true, nombre);
       piezas.push({ tipo: 'tcab', html: cabTabla(false, nombre), cont, junto: 1 });
       filas.forEach((e, i) => {
-        const v = urlValida(e.video) ? `<a class="ver" href="${esc(e.video.trim())}" target="_blank" rel="noopener">Ver vídeo ▸</a>` : '';
+        const v = urlValida(e.video) ? `<a class="ver" href="${esc(e.video.trim())}" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M8 6.2v7.6l6-3.8z"/></svg>Ver vídeo</a>` : '';
         piezas.push({ tipo: 'fila', cont, junto: i === filas.length - 2 ? 1 : 0, html: `<div class="fila-t fila${conVideo ? '' : ' sin-video'}${i === filas.length - 1 ? ' ultima' : ''}">
           <span class="n">${dos(i + 1)}</span><span class="nom">${esc(e.nombre)}</span><span class="pau">${esc(e.pauta)}</span>${conVideo ? `<span>${v}</span>` : ''}</div>` });
       });
@@ -351,14 +346,13 @@
             <div class="campo"><label for="d${di}-nombre">Nombre</label><input id="d${di}-nombre" data-d="nombre" value="${esc(d.nombre)}" placeholder="Día ${di + 1}"></div>
             <div class="campo"><label for="d${di}-nota">Nota del día</label><input id="d${di}-nota" data-d="nota" value="${esc(d.nota)}" placeholder="Foam roller y movilidad"></div>
           </div>
-          <div class="campo"><label for="d${di}-video">Vídeo del día</label><input id="d${di}-video" data-d="video" type="url" value="${esc(d.video || '')}" placeholder="https://… (sale con QR y botón junto al título del día)"></div>
           <div class="filas-ed">${d.ejercicios.map((e, fi) => `
             <div class="fila-ed" data-fi="${fi}">
               <span class="n">${dos(fi + 1)}</span>
               <div class="cols">
                 <textarea data-f="nombre" rows="1" aria-label="Ejercicio ${fi + 1}" placeholder="Ejercicio">${esc(e.nombre)}</textarea>
                 <textarea data-f="pauta" rows="1" aria-label="Series y repes ${fi + 1}" placeholder="Series y repes · 10 repes y 3 series">${esc(e.pauta)}</textarea>
-                <input data-f="video" type="url" aria-label="Vídeo ${fi + 1}" value="${esc(e.video)}" placeholder="Enlace del vídeo (opcional)">
+                <input data-f="video" type="url" aria-label="Vídeo ${fi + 1}" value="${esc(e.video)}" placeholder="▶ Enlace del vídeo del ejercicio">
               </div>
               <div class="mini">
                 <button data-a="f-subir" title="Subir" aria-label="Subir">↑</button>

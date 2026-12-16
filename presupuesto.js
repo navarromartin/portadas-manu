@@ -24,7 +24,7 @@
   const nuevo = (base) => ({
     id: 'q' + Date.now().toString(36), numero: siguienteNumero(), fecha: hoy(), validez: 15,
     asunto: '', cNombre: '', cNif: '', cContacto: '', cDireccion: '',
-    lineas: [lineaVacia()], iva: 21, irpf: 0, descuento: 0, pago: PAGO_INICIAL, condiciones: COND_INICIAL, editado: Date.now(), ...base,
+    lineas: [lineaVacia()], conIva: false, iva: 21, irpf: 0, descuento: 0, pago: PAGO_INICIAL, condiciones: COND_INICIAL, editado: Date.now(), ...base,
   });
   if (!Array.isArray(lista) || !lista.length) {
     lista = [];
@@ -49,7 +49,7 @@
     const subtotal = p.lineas.reduce((s, l) => s + num(l.cantidad) * num(l.precio), 0);
     const descuento = subtotal * num(p.descuento) / 100;
     const base = subtotal - descuento;
-    const iva = base * num(p.iva) / 100;
+    const iva = p.conIva ? base * num(p.iva) / 100 : 0;
     const irpf = base * num(p.irpf) / 100;
     return { subtotal, descuento, base, iva, irpf, total: base + iva - irpf };
   }
@@ -61,10 +61,10 @@
     const emisorTxt = [`<strong>${esc(emisor.eNombre)}</strong>`, 'Manu Golf Fitness', emisor.eNif && 'NIF ' + esc(emisor.eNif), esc(emisor.eDireccion), esc(emisor.eTelefono), esc(emisor.eEmail)].filter(Boolean).join('<br>');
     const clienteTxt = [`<strong>${esc(p.cNombre || 'Cliente')}</strong>`, p.cNif && 'NIF ' + esc(p.cNif), esc(p.cDireccion), esc(p.cContacto)].filter(Boolean).join('<br>');
     const tot = [
-      (num(p.descuento) || num(p.irpf) || num(p.iva)) && `<div><span>Subtotal</span><span>${eur(t.subtotal)}</span></div>`,
+      (num(p.descuento) || num(p.irpf) || (p.conIva && num(p.iva))) && `<div><span>Subtotal</span><span>${eur(t.subtotal)}</span></div>`,
       num(p.descuento) && `<div><span>Descuento ${pct(num(p.descuento))}</span><span>−${eur(t.descuento)}</span></div>`,
       num(p.descuento) && `<div><span>Base imponible</span><span>${eur(t.base)}</span></div>`,
-      `<div><span>IVA ${pct(num(p.iva))}</span><span>${eur(t.iva)}</span></div>`,
+      p.conIva && `<div><span>IVA ${pct(num(p.iva))}</span><span>${eur(t.iva)}</span></div>`,
       num(p.irpf) && `<div><span>Retención IRPF ${pct(num(p.irpf))}</span><span>−${eur(t.irpf)}</span></div>`,
       `<div class="total"><span>Total</span><span>${eur(t.total)}</span></div>`,
     ].filter(Boolean).join('');
@@ -123,8 +123,11 @@
       cont.appendChild(n);
     });
   }
+  // IVA: por defecto no se aplica. Con la casilla apagada no sale ni en el PDF.
+  $('conIva').addEventListener('change', () => { actual.conIva = $('conIva').checked; $('campoIva').hidden = !actual.conIva; cambio(); });
   function cargar() {
     campos.forEach((k) => { $(k).value = actual[k] ?? ''; });
+    $('conIva').checked = !!actual.conIva; $('campoIva').hidden = !actual.conIva;
     camposEmisor.forEach((k) => { $(k).value = emisor[k] ?? ''; });
     pintarLista(); pintarLineas(); pintarVista();
   }

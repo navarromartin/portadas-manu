@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Presupuestos · Manu Golf Fitness</title>
-<link rel="stylesheet" href="marca/documentos.css?v=2">
+<link rel="stylesheet" href="marca/documentos.css?v=3">
 <link rel="stylesheet" href="presupuesto.css?v=7">
 </head>
 <body>
@@ -53,12 +53,13 @@
     <div class="aviso" id="avisoLargo" hidden>Hay demasiados conceptos para una página: quita alguno o junta conceptos.</div>
 
     <h2>Impuestos</h2>
+    <label class="check"><input type="checkbox" id="conIva"> Añadir IVA</label>
     <div class="fila">
-      <div class="campo"><label for="iva">IVA (%)</label><input id="iva" type="number" min="0" step="0.5"></div>
+      <div class="campo" id="campoIva" hidden><label for="iva">IVA (%)</label><input id="iva" type="number" min="0" step="0.5"></div>
       <div class="campo"><label for="irpf">Retención IRPF (%)</label><input id="irpf" type="number" min="0" step="0.5"></div>
       <div class="campo"><label for="descuento">Descuento (%)</label><input id="descuento" type="number" min="0" step="0.5"></div>
     </div>
-    <p class="ayuda">Revisa el IVA y la retención con tu gestor: dependen de tu alta y del tipo de cliente.</p>
+    <p class="ayuda">Si la casilla «Añadir IVA» está apagada, el IVA no sale en el presupuesto. Revisa el IVA y la retención con tu gestor: dependen de tu alta y del tipo de cliente.</p>
 
     <h2>Condiciones</h2>
     <div class="campo"><label for="pago">Forma de pago</label><textarea id="pago"></textarea></div>
@@ -97,6 +98,6 @@
 </template>
 
 <script src="marca/marca.js?v=11"></script>
-<script src="presupuesto.js?v=3"></script>
+<script src="presupuesto.js?v=4"></script>
 </body>
 </html>
