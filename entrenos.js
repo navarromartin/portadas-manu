@@ -226,7 +226,7 @@
       const cont = cabTabla(true, nombre);
       piezas.push({ tipo: 'tcab', html: cabTabla(false, nombre), cont, junto: 1 });
       filas.forEach((e, i) => {
-        const v = urlValida(e.video) ? `<a class="ver" href="${esc(e.video.trim())}" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M8 6.2v7.6l6-3.8z"/></svg>Ver vídeo</a>` : '';
+        const v = urlValida(e.video) ? `<a class="ver" href="${esc(e.video.trim())}" target="_blank" rel="noopener">Ver vídeo<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></a>` : '';
         piezas.push({ tipo: 'fila', cont, junto: i === filas.length - 2 ? 1 : 0, html: `<div class="fila-t fila${conVideo ? '' : ' sin-video'}${i === filas.length - 1 ? ' ultima' : ''}">
           <span class="n">${dos(i + 1)}</span><span class="nom">${esc(e.nombre)}</span><span class="pau">${esc(e.pauta)}</span>${conVideo ? `<span>${v}</span>` : ''}</div>` });
       });
