@@ -29,9 +29,9 @@ const defaults = {
   glow: 0.02,          // resplandor del titular, fracción del ancho (como en Voltereta)
   glowOpacity: 0.8,
   punch: 0.5,
-  mark: true,           // símbolo M de la marca
+  mark: true,           // símbolo de la marca (óvalo)
   markPos: 'bottom',    // bottom | top
-  markSize: 0.12,       // ancho del símbolo, fracción del ancho
+  markSize: 0.12,       // tamaño del símbolo (el óvalo ocupa el 60 % de este ancho)
   markColor: '#6FBF84',
   markImg: null,        // imagen del símbolo ya coloreada (la prepara la app)          // retoque de la foto: contraste, color, persona iluminada y viñeta (0–1)
   cutout: true,
@@ -182,11 +182,12 @@ function drawExtra(ctx, width, height, o) {
   ctx.restore();
 }
 
-// Símbolo M centrado, arriba o abajo del todo (fuera del recorte 3:4 de la cuadrícula del perfil).
+// Símbolo centrado, arriba o abajo del todo (fuera del recorte 3:4 de la cuadrícula del perfil).
 function drawMark(ctx, width, height, o) {
   const img = o.markImg;
   if (!o.mark || !img || !img.width) return;
-  const w = width * o.markSize;
+  // El óvalo es casi cuadrado: con el mismo «tamaño» que tenía la M ocupa un 60 % de ancho.
+  const w = width * o.markSize * 0.6;
   const h = w * img.height / img.width;
   const cy = height * (o.markPos === 'top' ? 0.07 : 0.915);
   ctx.save();

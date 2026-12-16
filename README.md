@@ -3,6 +3,7 @@
 Hacedor de portadas de reels (1080×1920): sube una foto, escribe el titular y descarga la portada con el texto detrás de la persona.
 
 - Línea pequeña opcional encima del titular, con su propio tamaño (como en Voltereta).
+- Símbolo de la marca: el óvalo, en `marca/marca.js` (`MARCA.simbolo`).
 - Titular detrás de la persona, en **Antonio** (Bold 700 o SemiBold 600), con interletrado -10.
 - Texto extra opcional en **Rethink Sans**, por delante.
 - Color del texto a un clic: verde claro `#6FBF84`, verde oscuro `#142116` o blanco `#FFFFFF`.

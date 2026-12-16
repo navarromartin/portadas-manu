@@ -219,13 +219,13 @@ function updateSwatches() {
 }
 
 // ---------- render ----------
-// Símbolo M coloreado: se prepara una vez por color y se reutiliza.
+// Símbolo (óvalo) coloreado: se prepara una vez por color y se reutiliza.
 const markCache = {};
 function markImage(color) {
   if (markCache[color]) return markCache[color];
   const img = new Image();
-  const svg = window.MARCA.m.replace(/currentColor/g, color).replace(/var\(--anillo, transparent\)/g, 'transparent')
-    .replace('<svg ', '<svg width="1400" height="648" ');
+  const svg = window.MARCA.simbolo.replace(/currentColor/g, color).replace(/var\(--anillo, transparent\)/g, 'transparent')
+    .replace('<svg ', '<svg width="1140" height="1000" ');
   img.onload = () => render();
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   markCache[color] = img;

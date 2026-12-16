@@ -135,7 +135,7 @@
     cerrar(); return out.join('');
   }
   const pieHoja = (n, total) => `<div class="pie-hoja"><span>${esc(contacto.telefono || '')}${contacto.telefono && contacto.instagram ? ' · ' : ''}${esc(contacto.instagram || '')}</span><span>${n} / ${total}</span></div>`;
-  const cabHoja = (p) => `<div class="cab"><div class="m">${MARCA.m}</div><span>Manu Golf Fitness</span>
+  const cabHoja = (p) => `<div class="cab"><div class="m">${MARCA.simbolo}</div><span>Manu Golf Fitness</span>
         <span class="quien">${esc([p.cliente, p.titulo].filter(Boolean).join(' · '))}</span></div>`;
 
   // ---------- Portada (común a los dos formatos) ----------
@@ -156,7 +156,7 @@
     }
     const info = [p.objetivo && `<div><h3>Objetivo</h3><p>${esc(p.objetivo)}</p></div>`, p.notas && `<div><h3>Indicaciones</h3><p>${esc(p.notas)}</p></div>`].filter(Boolean);
     return `<div class="hoja portada">
-      <div class="m">${MARCA.m}</div>
+      <div class="m">${MARCA.simbolo}</div>
       <div class="etiqueta-sup">${etiqueta}</div>
       <div class="bloque">
         <p class="eyebrow">Plan de entrenamiento</p>

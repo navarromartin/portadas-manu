@@ -2,7 +2,7 @@
 
 /* ---------- Portada ---------- */
 .portada { background: var(--verde); color: var(--beige); --anillo: var(--verde); }
-.portada .m { position: absolute; left: 18mm; top: 18mm; width: 34mm; color: var(--claro); }
+.portada .m { position: absolute; left: 18mm; top: 16mm; width: 26mm; color: var(--claro); }
 .portada .m svg, .hoja .wm svg, .pie .wm svg, .cab .m svg { display: block; width: 100%; height: auto; }
 .portada .etiqueta-sup { position: absolute; right: 18mm; top: 22mm; font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--claro); font-weight: 600; }
 .portada .bloque { position: absolute; left: 18mm; right: 18mm; top: 92mm; }
@@ -23,7 +23,7 @@
 /* ---------- Hoja de ejercicio ---------- */
 .ejercicio { background: var(--papel); --anillo: var(--papel); }
 .cab { position: absolute; left: 18mm; right: 18mm; top: 14mm; display: flex; align-items: center; gap: 4mm; padding-bottom: 4mm; border-bottom: 0.3mm solid var(--linea); font-size: 8.5pt; color: var(--gris-2); }
-.cab .m { width: 13mm; color: var(--verde); }
+.cab .m { width: 8mm; color: var(--verde); }
 .cab .quien { margin-left: auto; text-align: right; }
 .ejercicio .titulo { position: absolute; left: 18mm; right: 18mm; top: 34mm; }
 .ejercicio .numero { font-size: 9pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--gris-2); margin: 0 0 3mm; }

@@ -3,7 +3,7 @@
 
 /* Cabecera */
 .presu .banda { position: absolute; left: 18mm; right: 18mm; top: 0; height: 80mm; border-bottom: 0.4mm solid var(--verde); color: var(--verde); }
-.presu .banda .m { position: absolute; left: 0; top: 16mm; width: 22mm; color: var(--verde); }
+.presu .banda .m { position: absolute; left: 0; top: 14mm; width: 17mm; color: var(--verde); }
 .presu .banda .m svg, .presu .pie .wm svg { display: block; width: 100%; height: auto; }
 .presu .banda .eyebrow { position: absolute; left: 0; top: 44mm; margin: 0; font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gris-2); font-weight: 600; }
 .presu .banda h1 { position: absolute; left: -1mm; top: 49mm; margin: 0; font-size: 40pt; line-height: 1; letter-spacing: -0.03em; font-weight: 700; }

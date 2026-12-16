@@ -69,7 +69,7 @@
       `<div class="total"><span>Total</span><span>${eur(t.total)}</span></div>`,
     ].filter(Boolean).join('');
     return `<div class="hoja presu">
-      <div class="banda"><div class="m">${MARCA.m}</div>
+      <div class="banda"><div class="m">${MARCA.simbolo}</div>
         <dl class="meta"><dt>Nº</dt><dd>${esc(p.numero)}</dd><dt>Fecha</dt><dd>${esc(fechaLarga(p.fecha))}</dd>
           <dt>Válido hasta</dt><dd>${esc(fechaLarga(sumarDias(p.fecha, p.validez)))}</dd></dl>
         <p class="eyebrow">Manu Golf Fitness</p><h1>Presupuesto</h1>${p.asunto ? `<p class="asunto">${esc(p.asunto)}</p>` : ''}</div>
